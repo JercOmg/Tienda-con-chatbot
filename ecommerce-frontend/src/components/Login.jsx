@@ -8,6 +8,7 @@ export default function Login({ onLogin }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [showRecovery, setShowRecovery] = useState(false)
   const [loading, setLoading] = useState(false)
 
   const handleSubmit = async (e) => {
@@ -78,7 +79,11 @@ export default function Login({ onLogin }) {
           />
           <div className="label-row">
             <label htmlFor="password">Contraseña</label>
-            {mode === 'login' && <button type="button" className="text-button">¿La olvidaste?</button>}
+            {mode === 'login' && (
+              <button type="button" className="text-button" aria-expanded={showRecovery} onClick={() => setShowRecovery((v) => !v)}>
+                ¿La olvidaste?
+              </button>
+            )}
           </div>
           <input
             id="password"
@@ -91,6 +96,11 @@ export default function Login({ onLogin }) {
             minLength={mode === 'register' ? 8 : undefined}
             aria-describedby={mode === 'register' ? 'password-hint' : undefined}
           />
+          {mode === 'login' && showRecovery && (
+            <p className="password-hint" role="status">
+              Escríbenos a <strong>soporte@nexo.market</strong> desde el correo de tu cuenta y te enviaremos un enlace para restablecerla.
+            </p>
+          )}
           {mode === 'register' && (
             <p id="password-hint" className="password-hint">Mínimo 8 caracteres, con letras y números.</p>
           )}

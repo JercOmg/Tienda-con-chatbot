@@ -1,0 +1,185 @@
+{
+    "metrics": {
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 196.253797,
+            "avg": 48.847215531602686,
+            "min": 10.13111,
+            "med": 54.075810000000004,
+            "p(90)": 59.554511100000006,
+            "p(95)": 66.50929374999994,
+            "p(99)": 116.63670910999998
+        },
+        "iterations": {
+            "count": 1771,
+            "rate": 25.00944096546596
+        },
+        "http_req_failed{endpoint:chatbot}": {
+            "passes": 0,
+            "fails": 571,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_receiving": {
+            "max": 0.657946,
+            "avg": 0.12104834762979658,
+            "min": 0.036682,
+            "med": 0.115787,
+            "p(90)": 0.1550165,
+            "p(95)": 0.17896404999999996,
+            "p(99)": 0.24175362999999975
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 1772,
+            "value": 0
+        },
+        "data_received": {
+            "count": 2625147,
+            "rate": 37071.405376719405
+        },
+        "http_req_duration{endpoint:login}": {
+            "min": 50.402293,
+            "med": 54.5563845,
+            "p(90)": 58.747182200000005,
+            "p(95)": 60.70907635,
+            "p(99)": 66.99270285,
+            "max": 75.03005,
+            "avg": 55.42219985333333,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "http_reqs": {
+            "count": 1772,
+            "rate": 25.023562614797108
+        },
+        "http_req_sending": {
+            "avg": 0.05241574604966149,
+            "min": 0.011392,
+            "med": 0.05092,
+            "p(90)": 0.0663785,
+            "p(95)": 0.07590734999999993,
+            "p(99)": 0.13373565999999992,
+            "max": 0.946062
+        },
+        "http_req_duration{endpoint:chatbot}": {
+            "min": 10.13111,
+            "med": 16.07609,
+            "p(90)": 74.628167,
+            "p(95)": 102.254282,
+            "p(99)": 136.38773679999989,
+            "max": 196.253797,
+            "avg": 34.99002105779337,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "data_sent": {
+            "count": 498752,
+            "rate": 7043.20084720953
+        },
+        "checks": {
+            "passes": 2342,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "avg": 675.1851139373233,
+            "min": 52.057771,
+            "med": 56.503803,
+            "p(90)": 2315.853049,
+            "p(95)": 2651.139568,
+            "p(99)": 2972.8011265999994,
+            "max": 3039.365345
+        },
+        "http_req_duration": {
+            "p(95)": 66.50929374999994,
+            "p(99)": 116.63670910999998,
+            "max": 196.253797,
+            "avg": 48.847215531602686,
+            "min": 10.13111,
+            "med": 54.075810000000004,
+            "p(90)": 59.554511100000006
+        },
+        "http_req_blocked": {
+            "max": 1.440595,
+            "avg": 0.018393767494356658,
+            "min": 0.003227,
+            "med": 0.006603,
+            "p(90)": 0.0094389,
+            "p(95)": 0.013975899999999883,
+            "p(99)": 0.3880772
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.2833823799999999,
+            "max": 0.380979,
+            "avg": 0.007936622460496612,
+            "min": 0,
+            "med": 0
+        },
+        "vus": {
+            "value": 2,
+            "min": 2,
+            "max": 21
+        },
+        "http_req_waiting": {
+            "p(99)": 116.41678115999999,
+            "max": 196.05845,
+            "avg": 48.67375143792316,
+            "min": 9.96755,
+            "med": 53.9100125,
+            "p(90)": 59.4170655,
+            "p(95)": 66.32581284999995
+        }
+    },
+    "setup_data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c3VhcmlvIjoiYTAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAyIiwiY29ycmVvIjoiamRAbmV4by5jb20iLCJyb2wiOiJDTElFTlRFIiwiaWF0IjoxNzk0NTEwNTE5LCJleHAiOjE3OTQ1MTc3MTl9.PDxLtqibei0eDEV7ll1RULcBiGBof6guIx6pIX1zlR4"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "chatbot 200": {
+                    "fails": 0,
+                    "name": "chatbot 200",
+                    "path": "::chatbot 200",
+                    "id": "f515819b820bb0ba2fe056200584c768",
+                    "passes": 571
+                },
+                "chatbot responde": {
+                    "passes": 571,
+                    "fails": 0,
+                    "name": "chatbot responde",
+                    "path": "::chatbot responde",
+                    "id": "c97c963f53bab1f81955c46f23803b9e"
+                },
+                "login 200": {
+                    "path": "::login 200",
+                    "id": "48b06dc5cde7f6ebb606ad7da726a2a5",
+                    "passes": 1200,
+                    "fails": 0,
+                    "name": "login 200"
+                }
+            }
+    }
+}

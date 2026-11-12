@@ -5,7 +5,7 @@ import http from 'k6/http'
 import { check, sleep } from 'k6'
 
 const BASE = __ENV.TARGET || 'http://api-gateway:8000'
-const IDS = ['aurora-headphones', 'orbit-watch', 'terra-pack', 'studio-lamp', 'pulse-keyboard', 'cloud-mug', 'nova-tablet', 'glide-mouse', 'yoga-mat', 'arena-chair']
+const IDS = ['aurora-headphones', 'orbit-watch', 'terra-pack', 'studio-lamp', 'pulse-keyboard', 'cloud-mug', 'nova-tablet', 'glide-mouse', 'yoga-mat', 'gaming-chair']
 const CATS = ['audio', 'tecnologia', 'hogar', 'gaming', 'bienestar', 'accesorios']
 
 export const options = {

@@ -13,7 +13,7 @@ DIR=$(pwd -W 2>/dev/null || pwd)
 MSYS_NO_PATHCONV=1 docker run --rm \
   --network nexo-market_backend \
   -v "$DIR:/perf" -w /perf \
-  -e TARGET="$TARGET" \
+  -e TARGET="$TARGET" -e ESCENARIO="${ESCENARIO:-}" \
   grafana/k6:1.0.0 run \
   --summary-export "/perf/resultados/$NOMBRE.json" \
   --out "csv=/perf/resultados/$NOMBRE.csv.gz" \

@@ -16,10 +16,12 @@
   "scripts": {
     "dev": "concurrently -n gw,auth,cust,cat,ord,pay,notif -c auto \"npm run dev -w api-gateway\" \"npm run dev -w auth-service\" \"npm run dev -w customer-service\" \"npm run dev -w catalog-service\" \"npm run dev -w order-service\" \"npm run dev -w payment-service\" \"npm run dev -w notification-service\"",
     "start": "concurrently -n gw,auth,cust,cat,ord,pay,notif \"npm start -w api-gateway\" \"npm start -w auth-service\" \"npm start -w customer-service\" \"npm start -w catalog-service\" \"npm start -w order-service\" \"npm start -w payment-service\" \"npm start -w notification-service\"",
-    "test": "node tests/test-backend.js",
-    "test:security": "node tests/security-tests.js"
+    "test": "node --test tests/api.test.js"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
   }
 }

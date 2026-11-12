@@ -8,6 +8,15 @@ const router = express.Router()
 const PUBLIC_ATTRS = ['id_producto', 'sku', 'id_categoria', 'nombre', 'descripcion', 'precio', 'badge', 'accent', 'stock_disponible', 'activo', 'creado_en']
 const includeCategoria = { model: Categoria, as: 'categoriaRef', attributes: ['nombre', 'slug'] }
 
+// ─── Caché de lectura del listado público (hallazgo P4) ──────────────────────
+// El listado es el endpoint más consultado. Se cachea 3 s por combinación de
+// filtros; cualquier escritura (CRUD o movimiento de stock) invalida el caché.
+// La reserva de stock SIEMPRE consulta la BD con bloqueo, así que el caché no
+// afecta la consistencia del checkout.
+const CACHE_TTL_MS = parseInt(process.env.CATALOG_CACHE_TTL_MS, 10) || 3000
+const cache = new Map()
+const invalidar = () => cache.clear()
+
 const escapeLike = (s) => s.replace(/[\\%_]/g, (c) => '\\' + c)
 
 function generateSlug(text) {
@@ -39,8 +48,20 @@ router.get(
       include.where = { [Op.or]: [{ slug: categoria.toLowerCase() }, { nombre: { [Op.iLike]: categoria } }] }
     }
 
-    const productos = await Producto.findAll({ where, include: [include], attributes: PUBLIC_ATTRS, order: [['creado_en', 'DESC']] })
-    res.json({ productos: productos.map(toDTO), total: productos.length })
+    const clave = `${categoria.toLowerCase()}|${busqueda.toLowerCase()}`
+    const hit = cache.get(clave)
+    if (hit && Date.now() - hit.t < CACHE_TTL_MS) {
+      res.set('X-Cache', 'HIT')
+      return res.type('json').send(hit.body)
+    }
+
+    // raw + nest: evita construir una instancia del modelo por fila
+    const filas = await Producto.findAll({ where, include: [include], attributes: PUBLIC_ATTRS, order: [['creado_en', 'DESC']], raw: true, nest: true })
+    const productos = filas.map(({ categoriaRef, ...p }) => ({ ...p, categoria: categoriaRef?.nombre, categoria_slug: categoriaRef?.slug }))
+    const body = JSON.stringify({ productos, total: productos.length })
+    if (cache.size > 200) cache.clear()
+    cache.set(clave, { t: Date.now(), body })
+    res.set('X-Cache', 'MISS').type('json').send(body)
   })
 )
 
@@ -117,6 +138,7 @@ router.post(
       accent: body.accent || 'coral',
       stock_disponible: parseInt(body.stock_disponible, 10) || 0,
     })
+    invalidar()
     res.status(201).json({ message: 'Producto creado exitosamente.', producto })
   })
 )
@@ -145,6 +167,7 @@ router.put(
     cambios.actualizado_en = new Date()
 
     await producto.update(cambios)
+    invalidar()
     res.json({ message: 'Producto actualizado exitosamente.', producto })
   })
 )
@@ -157,10 +180,12 @@ router.delete(
     if (!producto) return res.status(404).json({ error: `Producto '${req.params.id}' no encontrado.` })
     try {
       await producto.destroy()
+      invalidar()
       res.json({ message: 'Producto eliminado definitivamente del catálogo.', id_producto: req.params.id })
     } catch {
       // Si existen referencias, se hace borrado lógico
       await producto.update({ activo: false, actualizado_en: new Date() })
+      invalidar()
       res.json({ message: 'Producto desactivado del catálogo.', id_producto: req.params.id, desactivado: true })
     }
   })
@@ -202,6 +227,7 @@ router.post(
         }
         return result
       })
+      invalidar()
       res.json({ message: 'Stock reservado exitosamente.', reservados })
     } catch (err) {
       if (err.status) return res.status(err.status).json({ error: err.message, ...(err.extra || {}) })
@@ -229,6 +255,7 @@ router.post(
         )
       }
     })
+    invalidar()
     res.json({ message: 'Stock liberado (rollback compensatorio).' })
   })
 )

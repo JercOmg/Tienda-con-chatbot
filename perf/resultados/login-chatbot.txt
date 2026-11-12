@@ -1,0 +1,344 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: carga_chatbot_login.js
+        output: csv (/perf/resultados/login-chatbot.csv.gz)
+
+     scenarios: (100.00%) 2 scenarios, 100 max VUs, 1m40s max duration (incl. graceful stop):
+              * chatbot: Up to 20 looping VUs for 1m10s over 3 stages (gracefulRampDown: 30s, exec: chatbot, gracefulStop: 30s)
+              * login: 20.00 iterations/s for 1m0s (maxVUs: 30-80, exec: login, gracefulStop: 30s)
+
+
+running (0m01.0s), 002/050 VUs, 18 complete and 0 interrupted iterations
+chatbot   [   1% ] 01/20 VUs  0m00.9s/1m10.0s
+login     [   2% ] 01/30 VUs  0m00.9s/1m0s  20.00 iters/s
+
+running (0m02.0s), 003/050 VUs, 38 complete and 0 interrupted iterations
+chatbot   [   3% ] 02/20 VUs  0m01.9s/1m10.0s
+login     [   3% ] 01/30 VUs  0m01.9s/1m0s  20.00 iters/s
+
+running (0m03.0s), 004/050 VUs, 60 complete and 0 interrupted iterations
+chatbot   [   4% ] 03/20 VUs  0m02.9s/1m10.0s
+login     [   5% ] 01/30 VUs  0m02.9s/1m0s  20.00 iters/s
+
+running (0m04.0s), 005/050 VUs, 82 complete and 0 interrupted iterations
+chatbot   [   6% ] 04/20 VUs  0m03.9s/1m10.0s
+login     [   7% ] 01/30 VUs  0m03.9s/1m0s  20.00 iters/s
+
+running (0m05.0s), 006/050 VUs, 103 complete and 0 interrupted iterations
+chatbot   [   7% ] 05/20 VUs  0m04.9s/1m10.0s
+login     [   8% ] 01/30 VUs  0m04.9s/1m0s  20.00 iters/s
+
+running (0m06.0s), 007/050 VUs, 126 complete and 0 interrupted iterations
+chatbot   [   8% ] 06/20 VUs  0m05.9s/1m10.0s
+login     [  10% ] 01/30 VUs  0m05.9s/1m0s  20.00 iters/s
+
+running (0m07.0s), 008/050 VUs, 148 complete and 0 interrupted iterations
+chatbot   [  10% ] 07/20 VUs  0m06.9s/1m10.0s
+login     [  12% ] 01/30 VUs  0m06.9s/1m0s  20.00 iters/s
+
+running (0m08.0s), 009/050 VUs, 170 complete and 0 interrupted iterations
+chatbot   [  11% ] 08/20 VUs  0m07.9s/1m10.0s
+login     [  13% ] 01/30 VUs  0m07.9s/1m0s  20.00 iters/s
+
+running (0m09.0s), 010/050 VUs, 193 complete and 0 interrupted iterations
+chatbot   [  13% ] 09/20 VUs  0m08.9s/1m10.0s
+login     [  15% ] 01/30 VUs  0m08.9s/1m0s  20.00 iters/s
+
+running (0m10.0s), 011/050 VUs, 218 complete and 0 interrupted iterations
+chatbot   [  14% ] 10/20 VUs  0m09.9s/1m10.0s
+login     [  17% ] 01/30 VUs  0m09.9s/1m0s  20.00 iters/s
+
+running (0m11.0s), 012/050 VUs, 240 complete and 0 interrupted iterations
+chatbot   [  16% ] 11/20 VUs  0m10.9s/1m10.0s
+login     [  18% ] 01/30 VUs  0m10.9s/1m0s  20.00 iters/s
+
+running (0m12.0s), 013/050 VUs, 268 complete and 0 interrupted iterations
+chatbot   [  17% ] 12/20 VUs  0m11.9s/1m10.0s
+login     [  20% ] 01/30 VUs  0m11.9s/1m0s  20.00 iters/s
+
+running (0m13.0s), 014/050 VUs, 289 complete and 0 interrupted iterations
+chatbot   [  18% ] 13/20 VUs  0m12.9s/1m10.0s
+login     [  22% ] 01/30 VUs  0m12.9s/1m0s  20.00 iters/s
+
+running (0m14.0s), 015/050 VUs, 316 complete and 0 interrupted iterations
+chatbot   [  20% ] 14/20 VUs  0m13.9s/1m10.0s
+login     [  23% ] 01/30 VUs  0m13.9s/1m0s  20.00 iters/s
+
+running (0m15.0s), 016/050 VUs, 343 complete and 0 interrupted iterations
+chatbot   [  21% ] 15/20 VUs  0m14.9s/1m10.0s
+login     [  25% ] 01/30 VUs  0m14.9s/1m0s  20.00 iters/s
+
+running (0m16.0s), 017/050 VUs, 371 complete and 0 interrupted iterations
+chatbot   [  23% ] 16/20 VUs  0m15.9s/1m10.0s
+login     [  27% ] 01/30 VUs  0m15.9s/1m0s  20.00 iters/s
+
+running (0m17.0s), 018/050 VUs, 399 complete and 0 interrupted iterations
+chatbot   [  24% ] 17/20 VUs  0m16.9s/1m10.0s
+login     [  28% ] 01/30 VUs  0m16.9s/1m0s  20.00 iters/s
+
+running (0m18.0s), 019/050 VUs, 427 complete and 0 interrupted iterations
+chatbot   [  26% ] 18/20 VUs  0m17.9s/1m10.0s
+login     [  30% ] 01/30 VUs  0m17.9s/1m0s  20.00 iters/s
+
+running (0m19.0s), 019/050 VUs, 456 complete and 0 interrupted iterations
+chatbot   [  27% ] 18/20 VUs  0m18.9s/1m10.0s
+login     [  32% ] 01/30 VUs  0m18.9s/1m0s  20.00 iters/s
+
+running (0m20.0s), 020/050 VUs, 487 complete and 0 interrupted iterations
+chatbot   [  28% ] 19/20 VUs  0m19.9s/1m10.0s
+login     [  33% ] 01/30 VUs  0m19.9s/1m0s  20.00 iters/s
+
+running (0m21.0s), 021/050 VUs, 517 complete and 0 interrupted iterations
+chatbot   [  30% ] 20/20 VUs  0m20.9s/1m10.0s
+login     [  35% ] 01/30 VUs  0m20.9s/1m0s  20.00 iters/s
+
+running (0m22.0s), 021/050 VUs, 550 complete and 0 interrupted iterations
+chatbot   [  31% ] 20/20 VUs  0m21.9s/1m10.0s
+login     [  37% ] 01/30 VUs  0m21.9s/1m0s  20.00 iters/s
+
+running (0m23.0s), 021/050 VUs, 580 complete and 0 interrupted iterations
+chatbot   [  33% ] 20/20 VUs  0m22.9s/1m10.0s
+login     [  38% ] 01/30 VUs  0m22.9s/1m0s  20.00 iters/s
+
+running (0m24.0s), 021/050 VUs, 609 complete and 0 interrupted iterations
+chatbot   [  34% ] 20/20 VUs  0m23.9s/1m10.0s
+login     [  40% ] 01/30 VUs  0m23.9s/1m0s  20.00 iters/s
+
+running (0m25.0s), 021/050 VUs, 637 complete and 0 interrupted iterations
+chatbot   [  36% ] 20/20 VUs  0m24.9s/1m10.0s
+login     [  42% ] 01/30 VUs  0m24.9s/1m0s  20.00 iters/s
+
+running (0m26.0s), 021/050 VUs, 668 complete and 0 interrupted iterations
+chatbot   [  37% ] 20/20 VUs  0m25.9s/1m10.0s
+login     [  43% ] 01/30 VUs  0m25.9s/1m0s  20.00 iters/s
+
+running (0m27.0s), 021/050 VUs, 701 complete and 0 interrupted iterations
+chatbot   [  38% ] 20/20 VUs  0m26.9s/1m10.0s
+login     [  45% ] 01/30 VUs  0m26.9s/1m0s  20.00 iters/s
+
+running (0m28.0s), 021/050 VUs, 727 complete and 0 interrupted iterations
+chatbot   [  40% ] 20/20 VUs  0m27.9s/1m10.0s
+login     [  47% ] 01/30 VUs  0m27.9s/1m0s  20.00 iters/s
+
+running (0m29.0s), 021/050 VUs, 758 complete and 0 interrupted iterations
+chatbot   [  41% ] 20/20 VUs  0m28.9s/1m10.0s
+login     [  48% ] 01/30 VUs  0m28.9s/1m0s  20.00 iters/s
+
+running (0m30.0s), 021/050 VUs, 786 complete and 0 interrupted iterations
+chatbot   [  43% ] 20/20 VUs  0m29.9s/1m10.0s
+login     [  50% ] 01/30 VUs  0m29.9s/1m0s  20.00 iters/s
+
+running (0m31.0s), 021/050 VUs, 818 complete and 0 interrupted iterations
+chatbot   [  44% ] 20/20 VUs  0m30.9s/1m10.0s
+login     [  52% ] 01/30 VUs  0m30.9s/1m0s  20.00 iters/s
+
+running (0m32.0s), 021/050 VUs, 847 complete and 0 interrupted iterations
+chatbot   [  46% ] 20/20 VUs  0m31.9s/1m10.0s
+login     [  53% ] 01/30 VUs  0m31.9s/1m0s  20.00 iters/s
+
+running (0m33.0s), 021/050 VUs, 877 complete and 0 interrupted iterations
+chatbot   [  47% ] 20/20 VUs  0m32.9s/1m10.0s
+login     [  55% ] 01/30 VUs  0m32.9s/1m0s  20.00 iters/s
+
+running (0m34.0s), 021/050 VUs, 909 complete and 0 interrupted iterations
+chatbot   [  48% ] 20/20 VUs  0m33.9s/1m10.0s
+login     [  57% ] 01/30 VUs  0m33.9s/1m0s  20.00 iters/s
+
+running (0m35.0s), 021/050 VUs, 938 complete and 0 interrupted iterations
+chatbot   [  50% ] 20/20 VUs  0m34.9s/1m10.0s
+login     [  58% ] 01/30 VUs  0m34.9s/1m0s  20.00 iters/s
+
+running (0m36.0s), 021/050 VUs, 971 complete and 0 interrupted iterations
+chatbot   [  51% ] 20/20 VUs  0m35.9s/1m10.0s
+login     [  60% ] 01/30 VUs  0m35.9s/1m0s  20.00 iters/s
+
+running (0m37.0s), 021/050 VUs, 1001 complete and 0 interrupted iterations
+chatbot   [  53% ] 20/20 VUs  0m36.9s/1m10.0s
+login     [  62% ] 01/30 VUs  0m36.9s/1m0s  20.00 iters/s
+
+running (0m38.0s), 021/050 VUs, 1031 complete and 0 interrupted iterations
+chatbot   [  54% ] 20/20 VUs  0m37.9s/1m10.0s
+login     [  63% ] 01/30 VUs  0m37.9s/1m0s  20.00 iters/s
+
+running (0m39.0s), 021/050 VUs, 1062 complete and 0 interrupted iterations
+chatbot   [  56% ] 20/20 VUs  0m38.9s/1m10.0s
+login     [  65% ] 01/30 VUs  0m38.9s/1m0s  20.00 iters/s
+
+running (0m40.0s), 021/050 VUs, 1088 complete and 0 interrupted iterations
+chatbot   [  57% ] 20/20 VUs  0m39.9s/1m10.0s
+login     [  67% ] 01/30 VUs  0m39.9s/1m0s  20.00 iters/s
+
+running (0m41.0s), 021/050 VUs, 1120 complete and 0 interrupted iterations
+chatbot   [  58% ] 20/20 VUs  0m40.9s/1m10.0s
+login     [  68% ] 01/30 VUs  0m40.9s/1m0s  20.00 iters/s
+
+running (0m42.0s), 021/050 VUs, 1150 complete and 0 interrupted iterations
+chatbot   [  60% ] 20/20 VUs  0m41.9s/1m10.0s
+login     [  70% ] 01/30 VUs  0m41.9s/1m0s  20.00 iters/s
+
+running (0m43.0s), 021/050 VUs, 1181 complete and 0 interrupted iterations
+chatbot   [  61% ] 20/20 VUs  0m42.9s/1m10.0s
+login     [  72% ] 01/30 VUs  0m42.9s/1m0s  20.00 iters/s
+
+running (0m44.0s), 021/050 VUs, 1214 complete and 0 interrupted iterations
+chatbot   [  63% ] 20/20 VUs  0m43.9s/1m10.0s
+login     [  73% ] 01/30 VUs  0m43.9s/1m0s  20.00 iters/s
+
+running (0m45.0s), 021/050 VUs, 1242 complete and 0 interrupted iterations
+chatbot   [  64% ] 20/20 VUs  0m44.9s/1m10.0s
+login     [  75% ] 01/30 VUs  0m44.9s/1m0s  20.00 iters/s
+
+running (0m46.0s), 021/050 VUs, 1275 complete and 0 interrupted iterations
+chatbot   [  66% ] 20/20 VUs  0m45.9s/1m10.0s
+login     [  77% ] 01/30 VUs  0m45.9s/1m0s  20.00 iters/s
+
+running (0m47.0s), 021/050 VUs, 1303 complete and 0 interrupted iterations
+chatbot   [  67% ] 20/20 VUs  0m46.9s/1m10.0s
+login     [  78% ] 01/30 VUs  0m46.9s/1m0s  20.00 iters/s
+
+running (0m48.0s), 021/050 VUs, 1333 complete and 0 interrupted iterations
+chatbot   [  68% ] 20/20 VUs  0m47.9s/1m10.0s
+login     [  80% ] 01/30 VUs  0m47.9s/1m0s  20.00 iters/s
+
+running (0m49.0s), 021/050 VUs, 1364 complete and 0 interrupted iterations
+chatbot   [  70% ] 20/20 VUs  0m48.9s/1m10.0s
+login     [  82% ] 01/30 VUs  0m48.9s/1m0s  20.00 iters/s
+
+running (0m50.0s), 021/050 VUs, 1395 complete and 0 interrupted iterations
+chatbot   [  71% ] 20/20 VUs  0m49.9s/1m10.0s
+login     [  83% ] 01/30 VUs  0m49.9s/1m0s  20.00 iters/s
+
+running (0m51.0s), 021/050 VUs, 1425 complete and 0 interrupted iterations
+chatbot   [  73% ] 20/20 VUs  0m50.9s/1m10.0s
+login     [  85% ] 01/30 VUs  0m50.9s/1m0s  20.00 iters/s
+
+running (0m52.0s), 022/050 VUs, 1454 complete and 0 interrupted iterations
+chatbot   [  74% ] 20/20 VUs  0m51.9s/1m10.0s
+login     [  87% ] 02/30 VUs  0m51.9s/1m0s  20.00 iters/s
+
+running (0m53.0s), 021/050 VUs, 1488 complete and 0 interrupted iterations
+chatbot   [  76% ] 20/20 VUs  0m52.9s/1m10.0s
+login     [  88% ] 01/30 VUs  0m52.9s/1m0s  20.00 iters/s
+
+running (0m54.0s), 021/050 VUs, 1517 complete and 0 interrupted iterations
+chatbot   [  77% ] 20/20 VUs  0m53.9s/1m10.0s
+login     [  90% ] 01/30 VUs  0m53.9s/1m0s  20.00 iters/s
+
+running (0m55.0s), 021/050 VUs, 1547 complete and 0 interrupted iterations
+chatbot   [  78% ] 20/20 VUs  0m54.9s/1m10.0s
+login     [  92% ] 01/30 VUs  0m54.9s/1m0s  20.00 iters/s
+
+running (0m56.0s), 021/050 VUs, 1576 complete and 0 interrupted iterations
+chatbot   [  80% ] 20/20 VUs  0m55.9s/1m10.0s
+login     [  93% ] 01/30 VUs  0m55.9s/1m0s  20.00 iters/s
+
+running (0m57.0s), 021/050 VUs, 1608 complete and 0 interrupted iterations
+chatbot   [  81% ] 20/20 VUs  0m56.9s/1m10.0s
+login     [  95% ] 01/30 VUs  0m56.9s/1m0s  20.00 iters/s
+
+running (0m58.0s), 021/050 VUs, 1635 complete and 0 interrupted iterations
+chatbot   [  83% ] 20/20 VUs  0m57.9s/1m10.0s
+login     [  97% ] 01/30 VUs  0m57.9s/1m0s  20.00 iters/s
+
+running (0m59.0s), 021/050 VUs, 1667 complete and 0 interrupted iterations
+chatbot   [  84% ] 20/20 VUs  0m58.9s/1m10.0s
+login     [  98% ] 01/30 VUs  0m58.9s/1m0s  20.00 iters/s
+
+running (1m00.0s), 021/050 VUs, 1695 complete and 0 interrupted iterations
+chatbot   [  86% ] 20/20 VUs  0m59.9s/1m10.0s
+login     [ 100% ] 01/30 VUs  0m59.9s/1m0s  20.00 iters/s
+
+running (1m01.0s), 020/050 VUs, 1708 complete and 0 interrupted iterations
+chatbot   [  87% ] 20/20 VUs  1m00.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m02.0s), 020/050 VUs, 1718 complete and 0 interrupted iterations
+chatbot   [  88% ] 20/20 VUs  1m01.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m03.0s), 018/050 VUs, 1729 complete and 0 interrupted iterations
+chatbot   [  90% ] 18/20 VUs  1m02.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m04.0s), 016/050 VUs, 1736 complete and 0 interrupted iterations
+chatbot   [  91% ] 16/20 VUs  1m03.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m05.0s), 013/050 VUs, 1744 complete and 0 interrupted iterations
+chatbot   [  93% ] 13/20 VUs  1m04.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m06.0s), 010/050 VUs, 1753 complete and 0 interrupted iterations
+chatbot   [  94% ] 10/20 VUs  1m05.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m07.0s), 010/050 VUs, 1756 complete and 0 interrupted iterations
+chatbot   [  96% ] 10/20 VUs  1m06.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m08.0s), 007/050 VUs, 1761 complete and 0 interrupted iterations
+chatbot   [  97% ] 07/20 VUs  1m07.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m09.0s), 004/050 VUs, 1766 complete and 0 interrupted iterations
+chatbot   [  98% ] 04/20 VUs  1m08.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+running (1m10.0s), 002/050 VUs, 1769 complete and 0 interrupted iterations
+chatbot   [ 100% ] 02/20 VUs  1m09.9s/1m10.0s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{endpoint:chatbot}
+    ✓ 'p(95)<800' p(95)=102.25ms
+
+    http_req_duration{endpoint:login}
+    ✓ 'p(95)<800' p(95)=60.7ms
+
+    http_req_failed{endpoint:chatbot}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 2342    33.072903/s
+    checks_succeeded...................: 100.00% 2342 out of 2342
+    checks_failed......................: 0.00%   0 out of 2342
+
+    ✓ chatbot 200
+    ✓ chatbot responde
+    ✓ login 200
+
+    HTTP
+    http_req_duration.......................................................: avg=48.84ms  min=10.13ms med=54.07ms p(90)=59.55ms p(95)=66.5ms   p(99)=116.63ms max=196.25ms
+      { endpoint:chatbot }..................................................: avg=34.99ms  min=10.13ms med=16.07ms p(90)=74.62ms p(95)=102.25ms p(99)=136.38ms max=196.25ms
+      { endpoint:login }....................................................: avg=55.42ms  min=50.4ms  med=54.55ms p(90)=58.74ms p(95)=60.7ms   p(99)=66.99ms  max=75.03ms 
+      { expected_response:true }............................................: avg=48.84ms  min=10.13ms med=54.07ms p(90)=59.55ms p(95)=66.5ms   p(99)=116.63ms max=196.25ms
+    http_req_failed.........................................................: 0.00%  0 out of 1772
+      { endpoint:chatbot }..................................................: 0.00%  0 out of 571
+    http_reqs...............................................................: 1772   25.023563/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=675.18ms min=52.05ms med=56.5ms  p(90)=2.31s   p(95)=2.65s    p(99)=2.97s    max=3.03s   
+    iterations..............................................................: 1771   25.009441/s
+    vus.....................................................................: 2      min=2         max=21
+    vus_max.................................................................: 50     min=50        max=50
+
+    NETWORK
+    data_received...........................................................: 2.6 MB 37 kB/s
+    data_sent...............................................................: 499 kB 7.0 kB/s
+
+
+
+
+running (1m10.8s), 000/050 VUs, 1771 complete and 0 interrupted iterations
+chatbot ✓ [ 100% ] 00/20 VUs  1m10s
+login   ✓ [ 100% ] 00/30 VUs  1m0s  20.00 iters/s
