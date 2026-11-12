@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 test-results/
 playwright-report/
+docs/generador/node_modules/
+e2e/node_modules/
+perf/resultados/*.csv.gz
