@@ -1,0 +1,20 @@
+{
+  "name": "auth-service",
+  "version": "2.0.0",
+  "description": "Servicio de Autenticación (JWT + bcrypt) - NEXO MARKET",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@nexo/shared": "1.0.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

@@ -1,0 +1,387 @@
+openapi: 3.0.3
+info:
+  title: NEXO MARKET — API pública
+  version: 2.0.0
+  description: |
+    API REST de la plataforma de comercio electrónico distribuida **NEXO MARKET**.
+    Todas las peticiones entran por el **API Gateway** (puerto 8000), que enruta a los microservicios.
+
+    **Autenticación:** `POST /api/auth/login` devuelve un JWT (HS256, 2 h). Envíalo como `Authorization: Bearer <token>`
+    (botón **Authorize**). Usuarios de prueba: `jd@nexo.com` / `password123` (CLIENTE) y `admin@nexo.com` / `password123` (ADMIN).
+
+    **Rutas internas** (`reserve-stock`, `release-stock`, `confirm-stock`, `payments/process`, `notifications/send`) no están
+    expuestas: el gateway responde `403` y los servicios exigen `X-Internal-Token`.
+servers:
+  - url: http://localhost:8000
+    description: API Gateway (Docker / local)
+tags:
+  - name: Auth
+  - name: Catálogo
+  - name: Catálogo (Admin)
+  - name: Clientes
+  - name: Pedidos
+  - name: Pagos
+  - name: Notificaciones
+  - name: Chatbot
+security: []
+paths:
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Registrar un cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Credenciales' }
+      responses:
+        '201': { description: Usuario creado, content: { application/json: { schema: { $ref: '#/components/schemas/Sesion' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Iniciar sesión (devuelve JWT)
+      description: Limitado a 10 intentos fallidos por IP + correo cada 15 minutos.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Credenciales' }
+            example: { correo: jd@nexo.com, password: password123 }
+      responses:
+        '200': { description: Login exitoso, content: { application/json: { schema: { $ref: '#/components/schemas/Sesion' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /api/auth/verify:
+    get:
+      tags: [Auth]
+      summary: Verificar el token actual
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Token válido }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /api/catalog/products:
+    get:
+      tags: [Catálogo]
+      summary: Listar productos activos
+      parameters:
+        - { in: query, name: categoria, schema: { type: string }, description: 'Slug o nombre de categoría (audio, tecnologia, …)' }
+        - { in: query, name: busqueda, schema: { type: string, maxLength: 100 }, description: Texto a buscar en nombre o descripción }
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  productos: { type: array, items: { $ref: '#/components/schemas/Producto' } }
+                  total: { type: integer }
+    post:
+      tags: [Catálogo (Admin)]
+      summary: Crear producto
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProductoEntrada' } } }
+      responses:
+        '201': { description: Creado }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/catalog/products/{id}:
+    parameters:
+      - { in: path, name: id, required: true, schema: { type: string }, example: orbit-watch }
+    get:
+      tags: [Catálogo]
+      summary: Detalle de un producto
+      responses:
+        '200': { description: Producto, content: { application/json: { schema: { type: object, properties: { producto: { $ref: '#/components/schemas/Producto' } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [Catálogo (Admin)]
+      summary: Actualizar producto (parcial)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProductoEntrada' } } }
+      responses:
+        '200': { description: Actualizado }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Catálogo (Admin)]
+      summary: Eliminar producto (o desactivarlo si tiene referencias)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Eliminado o desactivado }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/catalog/categories:
+    get:
+      tags: [Catálogo]
+      summary: Listar categorías
+      responses:
+        '200': { description: Categorías }
+  /api/catalog/admin/products:
+    get:
+      tags: [Catálogo (Admin)]
+      summary: Listar todos los productos (incluye inactivos y stock reservado)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Lista completa }
+        '403': { $ref: '#/components/responses/Error' }
+
+  /api/customers/profile:
+    get:
+      tags: [Clientes]
+      summary: Ver mi perfil
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Perfil }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Clientes]
+      summary: Crear o actualizar mi perfil
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nombres, apellidos]
+              properties:
+                nombres: { type: string, maxLength: 100 }
+                apellidos: { type: string, maxLength: 100 }
+                telefono: { type: string, example: '+57 300 123 4567' }
+      responses:
+        '201': { description: Guardado }
+        '400': { $ref: '#/components/responses/Error' }
+  /api/customers/addresses:
+    get:
+      tags: [Clientes]
+      summary: Mis direcciones
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Direcciones }
+    post:
+      tags: [Clientes]
+      summary: Agregar dirección
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [direccion_linea1, ciudad, departamento_estado]
+              properties:
+                tipo: { type: string, enum: [ENVIO, FACTURACION] }
+                direccion_linea1: { type: string }
+                direccion_linea2: { type: string }
+                ciudad: { type: string }
+                departamento_estado: { type: string }
+                codigo_postal: { type: string }
+                pais: { type: string, default: Colombia }
+      responses:
+        '201': { description: Guardada }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /api/orders/checkout:
+    post:
+      tags: [Pedidos]
+      summary: Realizar compra (Saga orquestada)
+      description: |
+        1. Cotiza cada ítem con el **precio del catálogo** (el cliente no puede fijar precios).
+        2. Reserva stock con bloqueo pesimista. 3. Crea la orden PENDIENTE.
+        4. Cobra en payment-service. 5. Si el pago falla → compensación (libera stock, orden CANCELADA).
+        6. Si se aprueba → orden PAGADA y evento `orden.pagada` en RabbitMQ (correo de confirmación asíncrono).
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Checkout' }
+      responses:
+        '201': { description: Compra exitosa, content: { application/json: { schema: { $ref: '#/components/schemas/ResultadoCheckout' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '402': { description: Pago rechazado (orden cancelada y stock liberado) }
+        '409': { description: Stock insuficiente }
+  /api/orders:
+    get:
+      tags: [Pedidos]
+      summary: Mis pedidos (con detalle)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Historial }
+  /api/orders/{id}:
+    get:
+      tags: [Pedidos]
+      summary: Detalle de un pedido propio
+      security: [{ bearerAuth: [] }]
+      parameters: [{ in: path, name: id, required: true, schema: { type: string }, example: NX-2048 }]
+      responses:
+        '200': { description: Pedido }
+        '404': { description: No existe o pertenece a otro usuario }
+
+  /api/payments/history:
+    get:
+      tags: [Pagos]
+      summary: Mis transacciones
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Transacciones }
+  /api/notifications/history:
+    get:
+      tags: [Notificaciones]
+      summary: Mis notificaciones (correos enviados)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Notificaciones }
+
+  /api/chatbot/message:
+    post:
+      tags: [Chatbot]
+      summary: Enviar un mensaje al asistente NEXI
+      description: |
+        Clasifica la intención con el modelo de IA local (TF-IDF + softmax) —o Gemini si está configurado—,
+        consulta catálogo y pedidos del usuario, y responde. Omite `sesion_id` para iniciar conversación.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mensaje]
+              properties:
+                mensaje: { type: string, maxLength: 500, example: '¿dónde está mi pedido NX-2048?' }
+                sesion_id: { type: string, format: uuid }
+      responses:
+        '200': { description: Respuesta del asistente, content: { application/json: { schema: { $ref: '#/components/schemas/RespuestaChat' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '422': { description: Mensaje inválido (vacío o > 500 caracteres) }
+  /api/chatbot/history:
+    get:
+      tags: [Chatbot]
+      summary: Historial de una conversación propia
+      security: [{ bearerAuth: [] }]
+      parameters: [{ in: query, name: sesion_id, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        '200': { description: Mensajes }
+  /api/chatbot/stats:
+    get:
+      tags: [Chatbot]
+      summary: Métricas de intenciones y confianza (ADMIN)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Estadísticas }
+        '403': { $ref: '#/components/responses/Error' }
+  /api/chatbot/model:
+    get:
+      tags: [Chatbot]
+      summary: Evaluación 80/20 del modelo de IA (ADMIN)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Accuracy, macro-F1 y métricas por intención }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { type: object, properties: { error: { type: string } } }
+  schemas:
+    Credenciales:
+      type: object
+      required: [correo, password]
+      properties:
+        correo: { type: string, format: email }
+        password: { type: string, minLength: 8, description: 'Mínimo 8 caracteres con letras y números (registro)' }
+    Sesion:
+      type: object
+      properties:
+        token: { type: string }
+        usuario:
+          type: object
+          properties:
+            id_usuario: { type: string, format: uuid }
+            correo: { type: string }
+            rol: { type: string, enum: [CLIENTE, ADMIN] }
+    Producto:
+      type: object
+      properties:
+        id_producto: { type: string, example: orbit-watch }
+        sku: { type: string }
+        nombre: { type: string }
+        descripcion: { type: string }
+        precio: { type: string, example: '249.00' }
+        badge: { type: string, nullable: true }
+        accent: { type: string, enum: [coral, blue, sage, gold, purple, cream] }
+        stock_disponible: { type: integer }
+        categoria: { type: string }
+        categoria_slug: { type: string }
+    ProductoEntrada:
+      type: object
+      properties:
+        sku: { type: string }
+        id_categoria: { type: integer }
+        nombre: { type: string }
+        descripcion: { type: string }
+        precio: { type: number }
+        badge: { type: string }
+        accent: { type: string }
+        stock_disponible: { type: integer }
+        activo: { type: boolean }
+    Checkout:
+      type: object
+      required: [items, direccion_envio]
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            required: [id_producto, cantidad]
+            properties:
+              id_producto: { type: string, example: aurora-headphones }
+              cantidad: { type: integer, minimum: 1, maximum: 100, example: 1 }
+        direccion_envio:
+          oneOf:
+            - type: string
+            - type: object
+              properties:
+                direccion: { type: string, example: 'Carrera 15 # 85-30' }
+                ciudad: { type: string, example: Bogotá }
+                codigo_postal: { type: string }
+                pais: { type: string, example: Colombia }
+        metodo_pago: { type: string, enum: [TARJETA_CREDITO, TARJETA_DEBITO, PSE, EFECTIVO] }
+    ResultadoCheckout:
+      type: object
+      properties:
+        message: { type: string }
+        orden:
+          type: object
+          properties:
+            id_orden: { type: string }
+            estado: { type: string }
+            subtotal: { type: number }
+            costo_envio: { type: number }
+            total: { type: number }
+            codigo_autorizacion: { type: string }
+    RespuestaChat:
+      type: object
+      properties:
+        sesion_id: { type: string, format: uuid }
+        respuesta: { type: string }
+        intencion: { type: string, example: estado_pedido }
+        confianza: { type: number, nullable: true, example: 0.71 }
+        motor: { type: string, enum: [local, gemini] }
+        productos: { type: array, items: { $ref: '#/components/schemas/Producto' } }
+        pedidos: { type: array, items: { type: object } }
+        sugerencias: { type: array, items: { type: string } }
+        latencia_ms: { type: integer }

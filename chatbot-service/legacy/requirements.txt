@@ -1,0 +1,8 @@
+# Dependencias del chatbot3
+numpy>=2.0             # Motor de IA local (obligatorio)
+pg8000>=1.30           # Driver PostgreSQL 100% Python puro (sin DLLs)
+python-dotenv>=1.0     # Lee la API key del archivo .env
+google-genai>=1.0      # SDK de Google Gemini (IA externa via API key)
+scikit-learn>=1.5      # Motor de IA alternativo (opcional: NO funciona
+                       # con Smart App Control de Windows activado; si
+                       # falta o falla, el chatbot usa el motor numpy)

@@ -1,0 +1,176 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  NEXO MARKET — Plataforma distribuida completa (Fase 5)
+#  Uso:      docker compose up -d --build
+#  Tienda:   http://localhost:8080      Swagger: http://localhost:8000/api-docs
+#  Correos:  http://localhost:8025      RabbitMQ: http://localhost:15672
+# ══════════════════════════════════════════════════════════════════════════════
+name: nexo-market
+
+x-node-env: &node-env
+  NODE_ENV: production
+  DB_HOST: postgres
+  DB_PORT: 5432
+  DB_NAME: nexo_ecommerce
+  DB_USER: nexo
+  DB_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+  JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env}
+  JWT_EXPIRES_IN: 2h
+  INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Define INTERNAL_SERVICE_TOKEN en .env}
+  RABBITMQ_URL: amqp://${RABBITMQ_USER:-nexo}:${RABBITMQ_PASSWORD:?Define RABBITMQ_PASSWORD en .env}@rabbitmq:5672
+  AUTH_SERVICE_URL: http://auth-service:8001
+  CUSTOMER_SERVICE_URL: http://customer-service:8002
+  CATALOG_SERVICE_URL: http://catalog-service:8003
+  ORDER_SERVICE_URL: http://order-service:8004
+  PAYMENT_SERVICE_URL: http://payment-service:8005
+  NOTIFICATION_SERVICE_URL: http://notification-service:8006
+  CHATBOT_SERVICE_URL: http://chatbot-service:8007
+
+x-node-service: &node-service
+  restart: unless-stopped
+  networks: [backend]
+  depends_on:
+    postgres: { condition: service_healthy }
+
+services:
+  # ─── Infraestructura ────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nexo_ecommerce
+      POSTGRES_USER: nexo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro   # 01..04 se ejecutan en orden la 1.ª vez
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexo -d nexo_ecommerce"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-nexo}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "127.0.0.1:15672:15672"   # consola de administración (solo localhost)
+    volumes:
+      - rabbitdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+
+  mailpit:   # servidor SMTP de pruebas con bandeja web (sustituto de un proveedor real)
+    image: axllent/mailpit:v1.24
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [backend]
+
+  # ─── Microservicios (red interna: no publican puertos al host → S4) ────────
+  auth-service:
+    <<: *node-service
+    build: { context: ./backend, args: { SERVICE: auth-service } }
+    environment: { <<: *node-env, PORT: 8001 }
+
+  customer-service:
+    <<: *node-service
+    build: { context: ./backend, args: { SERVICE: customer-service } }
+    environment: { <<: *node-env, PORT: 8002 }
+
+  catalog-service:
+    <<: *node-service
+    build: { context: ./backend, args: { SERVICE: catalog-service } }
+    environment: { <<: *node-env, PORT: 8003 }
+    deploy:
+      replicas: 1   # servicio sin estado: escalable con  docker compose up --scale catalog-service=3
+
+  order-service:
+    <<: *node-service
+    build: { context: ./backend, args: { SERVICE: order-service } }
+    environment: { <<: *node-env, PORT: 8004 }
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  payment-service:
+    <<: *node-service
+    build: { context: ./backend, args: { SERVICE: payment-service } }
+    environment:
+      <<: *node-env
+      PORT: 8005
+      PAYMENT_PROVIDER: SIMULADA
+      PAYMENT_APPROVAL_RATE: ${PAYMENT_APPROVAL_RATE:-0.95}
+
+  notification-service:
+    <<: *node-service
+    build: { context: ./backend, args: { SERVICE: notification-service } }
+    environment:
+      <<: *node-env
+      PORT: 8006
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      MAIL_FROM: "NEXO MARKET <no-reply@nexo.market>"
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  chatbot-service:
+    build: ./chatbot-service
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: nexo_ecommerce
+      DB_USER: nexo
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      CATALOG_SERVICE_URL: http://catalog-service:8003
+      ORDER_SERVICE_URL: http://order-service:8004
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODELO: ${GEMINI_MODELO:-gemini-flash-latest}
+    depends_on:
+      postgres: { condition: service_healthy }
+      catalog-service: { condition: service_healthy }
+    networks: [backend]
+
+  # ─── Borde: único punto de entrada para los clientes ───────────────────────
+  api-gateway:
+    build: { context: ./backend, args: { SERVICE: api-gateway } }
+    restart: unless-stopped
+    environment:
+      <<: *node-env
+      PORT: 8000
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-1000}
+    ports:
+      - "8000:8000"
+    depends_on:
+      auth-service: { condition: service_healthy }
+      catalog-service: { condition: service_healthy }
+      order-service: { condition: service_healthy }
+    networks: [frontend, backend]
+
+  frontend:
+    build: ./ecommerce-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on: [api-gateway]
+    networks: [frontend]
+
+networks:
+  frontend:
+  backend:
+    internal: false   # true aislaría también la salida a Internet (Gemini la necesita)
+
+volumes:
+  pgdata:
+  rabbitdata:

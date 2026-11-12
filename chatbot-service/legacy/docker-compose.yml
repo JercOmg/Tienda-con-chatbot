@@ -1,0 +1,27 @@
+# Base de datos PostgreSQL para el chatbot3
+# Levantar:   docker compose up -d
+# Apagar:     docker compose down
+# Borrar todo (incluidos los datos):  docker compose down -v
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: chatbot3-db
+    environment:
+      POSTGRES_USER: chatbot
+      POSTGRES_PASSWORD: chatbot123
+      POSTGRES_DB: tienda_db
+    # El puerto 5432 del host ya estaba ocupado, usamos el 5433
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data                          # persistencia de los datos
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql          # se ejecuta solo la 1ra vez
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chatbot -d tienda_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

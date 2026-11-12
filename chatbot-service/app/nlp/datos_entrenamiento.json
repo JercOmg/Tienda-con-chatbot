@@ -1,0 +1,90 @@
+{
+  "saludo": [
+    "hola", "buenos dias", "buenas tardes", "buenas noches", "buenas", "que tal", "saludos",
+    "hey como estas", "hola buen dia", "holaa", "hola que tal todo", "buen dia", "hola nexi",
+    "hola de nuevo", "hola necesito ayuda", "que mas", "hola como vas"
+  ],
+  "despedida": [
+    "adios", "chao", "hasta luego", "hasta pronto", "nos vemos", "eso es todo", "nada mas",
+    "ya no necesito nada mas", "me voy", "bye", "listo gracias adios", "eso seria todo",
+    "me despido", "adios muchas gracias", "hasta manana", "terminar conversacion"
+  ],
+  "agradecimiento": [
+    "gracias", "muchas gracias", "mil gracias", "te lo agradezco", "muy amable", "genial gracias",
+    "perfecto gracias", "excelente gracias por la ayuda", "super gracias", "gracias por todo",
+    "buenisimo gracias", "me sirvio mucho", "listo muy amable", "que bien gracias"
+  ],
+  "precio": [
+    "cuanto cuesta", "cuanto cuestan los audifonos aurora", "que precio tiene el orbit watch",
+    "cuanto vale la mochila", "cual es el precio del teclado", "valor de la lampara",
+    "a como esta la taza", "precio del parlante", "cuanto sale el reloj inteligente",
+    "dime el precio de la tablet", "cuanto me cuesta el mouse", "cuanto valen",
+    "quiero saber el costo", "que valor tiene", "cuanto cobran por la silla gamer",
+    "precio de los audifonos", "cuanto esta el monitor", "es muy caro el dron", "y cuanto cuesta"
+  ],
+  "stock": [
+    "hay stock", "tienen disponible el orbit watch", "hay unidades de la mochila",
+    "quedan audifonos", "esta disponible la lampara", "tienen existencias del teclado",
+    "cuantas unidades hay", "esta agotado", "todavia tienen tazas", "hay inventario del parlante",
+    "les queda el reloj", "tienen en bodega", "hay disponibilidad", "y hay stock",
+    "se acabo el mouse", "cuantos quedan"
+  ],
+  "recomendacion": [
+    "que me recomiendas", "recomiendame algo", "busco un regalo", "que me sugieres",
+    "cual es el mas vendido", "que productos tienen", "quiero ver opciones", "muestrame productos",
+    "que hay de audio", "busco algo para gaming", "algo para la oficina", "necesito algo para hacer ejercicio",
+    "tienes algo barato", "que es lo mas popular", "busco audifonos", "quiero un reloj inteligente",
+    "productos de tecnologia", "ideas de regalo", "que tienen para el hogar", "busco algo para viajar"
+  ],
+  "categorias": [
+    "que categorias tienen", "que venden", "que tipo de productos manejan", "cuales son las categorias",
+    "que secciones hay", "en que se especializan", "que clases de productos venden",
+    "lista de categorias", "que departamentos tienen", "que lineas de productos hay",
+    "en que categorias puedo buscar", "que manejan en la tienda"
+  ],
+  "estado_pedido": [
+    "donde esta mi pedido", "estado de mi pedido", "rastrear pedido", "cuando llega mi pedido",
+    "como va mi orden", "seguimiento de mi compra", "ya enviaron mi pedido", "mi paquete no ha llegado",
+    "quiero saber de mi pedido NX-2048", "estado de la orden NX-1975", "en que va mi envio",
+    "rastrear la orden", "mi pedido esta en camino", "cuando me entregan", "no me ha llegado la compra",
+    "consultar pedido"
+  ],
+  "mis_pedidos": [
+    "mis pedidos", "mis compras", "historial de compras", "que he comprado", "ver mis ordenes",
+    "cuantos pedidos tengo", "lista de mis pedidos", "mostrar mis compras", "que pedidos he hecho",
+    "mi historial", "ver pedidos anteriores", "mis ordenes recientes", "ultima compra"
+  ],
+  "envio": [
+    "cuanto cuesta el envio", "el envio es gratis", "cuanto se demora el envio", "hacen envios a medellin",
+    "tiempo de entrega", "envian a toda colombia", "costo de envio", "cuanto tarda en llegar",
+    "hacen domicilios", "cobran el envio", "desde cuanto es envio gratis", "envian a cali",
+    "cuantos dias tarda la entrega", "por donde envian"
+  ],
+  "devolucion": [
+    "quiero devolver un producto", "como hago una devolucion", "puedo cambiar un producto",
+    "politica de devoluciones", "me llego mal el pedido", "quiero mi dinero de vuelta",
+    "reembolso", "cuanto tiempo tengo para devolver", "no me gusto el producto", "como pido un reembolso",
+    "me llego el producto equivocado", "quiero cambiar la talla", "cancelar y devolver"
+  ],
+  "pago": [
+    "medios de pago", "como puedo pagar", "aceptan tarjeta", "puedo pagar con pse",
+    "aceptan efectivo", "formas de pago", "pagan contra entrega", "puedo pagar con debito",
+    "es seguro pagar", "que metodos de pago tienen", "aceptan tarjeta de credito", "pago en cuotas",
+    "me rechazaron el pago"
+  ],
+  "garantia": [
+    "tiene garantia", "cuanto dura la garantia", "se me dano el producto", "mi reloj no prende",
+    "los audifonos fallan", "producto defectuoso", "como reclamo la garantia", "se rompio",
+    "dejo de funcionar", "el teclado no sirve", "garantia de fabrica", "llego danado"
+  ],
+  "cuenta": [
+    "como creo una cuenta", "como me registro", "olvide mi contrasena", "cambiar contrasena",
+    "no puedo iniciar sesion", "como inicio sesion", "actualizar mis datos", "cambiar mi correo",
+    "eliminar mi cuenta", "problemas con mi cuenta", "registrarme en la tienda", "mi cuenta esta bloqueada"
+  ],
+  "asesor": [
+    "quiero hablar con un asesor", "hablar con una persona", "pasame con un humano", "necesito un agente",
+    "atencion al cliente", "comunicarme con soporte", "numero de contacto", "quiero poner una queja",
+    "asesor", "hablar con alguien real", "tienen whatsapp", "telefono de servicio al cliente"
+  ]
+}

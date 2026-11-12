@@ -1,0 +1,20 @@
+{
+  "name": "order-service",
+  "version": "2.0.0",
+  "description": "Servicio de Pedidos - orquestador de la Saga de checkout - NEXO MARKET",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@nexo/shared": "1.0.0",
+    "axios": "^1.8.4",
+    "express": "^4.21.2",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@nexo/shared",
+  "version": "1.0.0",
+  "description": "Código común de los microservicios NEXO MARKET: configuración, ORM, seguridad y mensajería",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "amqplib": "^0.10.5",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.16.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.7"
+  },
+  "optionalDependencies": {
+    "bcrypt": "^6.0.0"
+  }
+}

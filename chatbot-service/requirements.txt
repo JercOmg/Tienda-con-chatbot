@@ -1,0 +1,9 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+httpx==0.28.1
+PyJWT==2.10.1
+SQLAlchemy==2.0.40
+pg8000==1.31.2
+numpy==2.2.5
+python-dotenv==1.1.0
+google-genai==1.14.0
