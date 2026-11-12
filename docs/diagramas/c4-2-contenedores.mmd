@@ -1,0 +1,41 @@
+flowchart LR
+  classDef person fill:#12344a,stroke:#0b2233,color:#fff
+  classDef web fill:#2f6f8f,stroke:#1d4a60,color:#fff
+  classDef svc fill:#d0873f,stroke:#9c5f26,color:#fff
+  classDef py fill:#7a5aa6,stroke:#563d79,color:#fff
+  classDef data fill:#4d8066,stroke:#33584a,color:#fff
+  classDef ext fill:#8a9499,stroke:#5f686c,color:#fff
+
+  user(["👤 Cliente / Admin"]):::person
+
+  subgraph borde["Red pública (frontend)"]
+    spa["<b>SPA Web</b><br/><small>React 19 + Vite<br/>servida por Nginx :8080</small>"]:::web
+    gw["<b>API Gateway</b><br/><small>Node/Express :8000<br/>JWT · rate limit · Helmet · CORS<br/>Swagger /api-docs</small>"]:::svc
+  end
+
+  subgraph interna["Red interna (backend) — sin puertos publicados"]
+    auth["<b>auth-service</b><br/><small>:8001 · JWT + bcrypt</small>"]:::svc
+    cust["<b>customer-service</b><br/><small>:8002 · perfiles y direcciones</small>"]:::svc
+    cat["<b>catalog-service</b><br/><small>:8003 · productos y stock</small>"]:::svc
+    ord["<b>order-service</b><br/><small>:8004 · orquestador Saga</small>"]:::svc
+    pay["<b>payment-service</b><br/><small>:8005 · Adapter de pasarela</small>"]:::svc
+    notif["<b>notification-service</b><br/><small>:8006 · consumidor de eventos</small>"]:::svc
+    bot["<b>chatbot-service</b><br/><small>Python/FastAPI :8007<br/>TF-IDF + softmax + reglas</small>"]:::py
+    mq[("<b>RabbitMQ</b><br/><small>exchange nexo.events</small>")]:::data
+    db[("<b>PostgreSQL 17</b><br/><small>7 esquemas<br/>Database per Service</small>")]:::data
+  end
+
+  smtp["SMTP<br/>(Mailpit)"]:::ext
+  gem["Gemini API<br/>(opcional)"]:::ext
+
+  user -->|HTTPS| spa
+  spa -->|"/api · JSON"| gw
+  gw -->|REST| auth & cust & cat & ord & bot
+  ord -->|"REST síncrono<br/>X-Internal-Token"| cat
+  ord -->|"REST síncrono"| pay
+  ord -->|"publica orden.pagada<br/>(asíncrono)"| mq
+  mq -->|consume| notif
+  notif -->|SMTP| smtp
+  bot -->|"REST + JWT del usuario"| cat & ord
+  bot -.->|HTTPS| gem
+  auth & cust & cat & ord & pay & notif & bot -->|"Sequelize / SQLAlchemy"| db

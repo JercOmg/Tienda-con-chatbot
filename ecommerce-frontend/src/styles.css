@@ -310,3 +310,10 @@ button { cursor: pointer; }
   .nexi-launcher.is-open { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .nexi-panel, .nexi-msg, .nexi-typing span { animation: none; } }
+.password-hint { margin: -8px 0 6px; color: #7b878a; font-size: 11px; }
+/* Corrección responsive (hallazgo E2E móvil): la barra superior desbordaba 39 px a 412 px de ancho */
+@media (max-width: 500px) {
+  .top-actions { min-width: 0; flex: 1; justify-content: flex-end; }
+  .search-wrapper { flex: 1; min-width: 0; max-width: 160px; }
+  .search-input, .search-input:focus { width: 100%; }
+}

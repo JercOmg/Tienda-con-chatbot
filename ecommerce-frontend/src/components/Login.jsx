@@ -88,8 +88,12 @@ export default function Login({ onLogin }) {
             onChange={(e) => setPassword(e.target.value)}
             required
             disabled={loading}
-            minLength={6}
+            minLength={mode === 'register' ? 8 : undefined}
+            aria-describedby={mode === 'register' ? 'password-hint' : undefined}
           />
+          {mode === 'register' && (
+            <p id="password-hint" className="password-hint">Mínimo 8 caracteres, con letras y números.</p>
+          )}
 
           {error && (
             <div className="auth-error" role="alert">

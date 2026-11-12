@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  actor C as Cliente
+  participant W as Widget NEXI (React)
+  participant G as API Gateway
+  participant B as chatbot-service
+  participant M as Clasificador IA
+  participant O as order-service
+  participant D as PostgreSQL (chatbot)
+  C->>W: "¿dónde está mi pedido NX-2048?"
+  W->>G: POST /api/chatbot/message (JWT, sesion_id)
+  G->>B: reenvía
+  B->>B: valida JWT y mensaje (≤ 500 car.)
+  B->>D: obtiene/crea sesión (contexto)
+  B->>M: clasificar(texto)
+  M-->>B: estado_pedido (0.71)
+  B->>B: entidades → pedido NX-2048
+  B->>O: GET /api/orders/NX-2048 (JWT del usuario)
+  O-->>B: estado EN_CAMINO, total, productos
+  B->>D: guarda turno (intención, confianza, latencia)
+  B-->>W: respuesta + tarjeta de pedido + sugerencias
+  W-->>C: muestra respuesta

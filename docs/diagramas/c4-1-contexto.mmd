@@ -1,0 +1,20 @@
+flowchart TB
+  classDef person fill:#12344a,stroke:#0b2233,color:#fff
+  classDef system fill:#d0873f,stroke:#9c5f26,color:#fff
+  classDef ext fill:#8a9499,stroke:#5f686c,color:#fff
+
+  cliente(["👤 Cliente<br/><small>Compra productos, consulta pedidos<br/>y conversa con el asistente NEXI</small>"]):::person
+  admin(["👤 Administrador<br/><small>Gestiona el catálogo y el inventario</small>"]):::person
+
+  nexo["<b>NEXO MARKET</b><br/><small>Plataforma de comercio electrónico distribuida<br/>con asistente virtual inteligente</small>"]:::system
+
+  pasarela["Pasarela de pagos<br/><small>Stripe / PayU / PSE<br/>(simulada vía Adapter)</small>"]:::ext
+  smtp["Servidor de correo SMTP<br/><small>Confirmaciones de compra<br/>(Mailpit en pruebas)</small>"]:::ext
+  gemini["Google Gemini API<br/><small>IA generativa opcional<br/>para el chatbot</small>"]:::ext
+
+  cliente -- "Navega, compra y chatea<br/>[HTTPS]" --> nexo
+  admin -- "Administra productos<br/>[HTTPS]" --> nexo
+  nexo -- "Cobra pedidos<br/>[REST]" --> pasarela
+  nexo -- "Envía correos<br/>[SMTP]" --> smtp
+  nexo -. "Lenguaje natural + function calling<br/>[HTTPS, opcional]" .-> gemini
+  smtp -. "Correo de confirmación" .-> cliente

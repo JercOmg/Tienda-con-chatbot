@@ -146,6 +146,42 @@ def evaluar(semilla: int = 42) -> dict:
     }
 
 
+def validacion_cruzada(k: int = 5, semilla: int = 42) -> dict:
+    """k-fold estratificado: cada frase se predice exactamente una vez sin haber sido vista."""
+    frases, etiquetas = cargar_dataset()
+    clases = sorted(set(etiquetas))
+    rng = np.random.default_rng(semilla)
+    pliegue = np.zeros(len(frases), dtype=int)
+    for c in clases:
+        idx = np.array([i for i, e in enumerate(etiquetas) if e == c])
+        rng.shuffle(idx)
+        pliegue[idx] = np.arange(len(idx)) % k
+    aciertos, por_pliegue = 0, []
+    confusion: dict[str, dict[str, int]] = {c: {} for c in clases}
+    for f in range(k):
+        ent = [i for i in range(len(frases)) if pliegue[i] != f]
+        pru = [i for i in range(len(frases)) if pliegue[i] == f]
+        m = Clasificador().entrenar([frases[i] for i in ent], [etiquetas[i] for i in ent])
+        ok = 0
+        for i in pru:
+            pred = m.clasificar(frases[i])[0]
+            ok += pred == etiquetas[i]
+            confusion[etiquetas[i]][pred] = confusion[etiquetas[i]].get(pred, 0) + 1
+        aciertos += ok
+        por_pliegue.append(round(ok / len(pru), 4))
+    errores = sorted(
+        ((real, pred, n) for real, fila in confusion.items() for pred, n in fila.items() if pred != real),
+        key=lambda x: -x[2],
+    )[:8]
+    return {
+        "k": k,
+        "accuracy_media": round(aciertos / len(frases), 4),
+        "accuracy_por_pliegue": por_pliegue,
+        "desviacion": round(float(np.std(por_pliegue)), 4),
+        "confusiones_frecuentes": [{"real": r, "predicha": p, "veces": n} for r, p, n in errores],
+    }
+
+
 _MODELO: Clasificador | None = None
 
 
@@ -157,4 +193,4 @@ def modelo() -> Clasificador:
 
 
 if __name__ == "__main__":  # python -m app.nlp.clasificador
-    print(json.dumps(evaluar(), indent=2, ensure_ascii=False))
+    print(json.dumps({"holdout_80_20": evaluar(), "validacion_cruzada": validacion_cruzada()}, indent=2, ensure_ascii=False))

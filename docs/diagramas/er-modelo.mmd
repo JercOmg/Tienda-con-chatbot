@@ -1,0 +1,74 @@
+erDiagram
+  USUARIOS ||--o{ REFRESH_TOKENS : "auth"
+  USUARIOS {
+    uuid id_usuario PK
+    varchar correo UK
+    varchar password_hash
+    varchar rol
+    boolean activo
+  }
+  CLIENTES ||--o{ DIRECCIONES : "customers"
+  CLIENTES {
+    uuid id_cliente PK
+    uuid id_usuario UK "vinculo logico"
+    varchar nombres
+    varchar apellidos
+  }
+  DIRECCIONES {
+    uuid id_direccion PK
+    uuid id_cliente FK
+    varchar ciudad
+  }
+  CATEGORIAS ||--o{ PRODUCTOS : "catalog"
+  CATEGORIAS {
+    int id_categoria PK
+    varchar slug UK
+  }
+  PRODUCTOS {
+    varchar id_producto PK
+    varchar sku UK
+    numeric precio
+    int stock_disponible
+    int stock_reservado
+  }
+  ORDENES ||--|{ ORDEN_DETALLES : "orders"
+  ORDENES {
+    varchar id_orden PK
+    uuid id_cliente "vinculo logico"
+    varchar estado
+    numeric total
+  }
+  ORDEN_DETALLES {
+    int id_detalle PK
+    varchar id_orden FK
+    varchar id_producto "vinculo logico"
+    numeric precio_unitario
+    int cantidad
+  }
+  TRANSACCIONES {
+    uuid id_transaccion PK
+    varchar id_orden "payments"
+    numeric monto
+    varchar estado
+  }
+  NOTIFICACIONES {
+    uuid id_notificacion PK
+    varchar id_orden "notifications"
+    varchar estado
+  }
+  SESIONES ||--o{ MENSAJES : "chatbot"
+  SESIONES {
+    uuid id_sesion PK
+    uuid id_usuario "vinculo logico"
+    varchar ultimo_producto
+  }
+  MENSAJES {
+    bigint id_mensaje PK
+    uuid id_sesion FK
+    varchar intencion
+    real confianza
+  }
+  RESPUESTAS_FAQ {
+    varchar intencion PK
+    text respuesta
+  }

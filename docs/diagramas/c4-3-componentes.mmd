@@ -1,0 +1,42 @@
+flowchart TB
+  classDef comp fill:#fff5ea,stroke:#d0873f,color:#12344a
+  classDef ext fill:#e9edef,stroke:#8a9499,color:#12344a
+
+  subgraph ord["order-service (Node.js)"]
+    r1["Rutas /api/orders<br/><small>validación de entrada</small>"]:::comp
+    mw1["requireUser<br/><small>verifica JWT (shared)</small>"]:::comp
+    saga["Orquestador Saga<br/><small>cotizar → reservar → orden<br/>→ cobrar → confirmar / compensar</small>"]:::comp
+    m1["Modelos Sequelize<br/><small>Orden · OrdenDetalle</small>"]:::comp
+    ev["Publicador de eventos<br/><small>amqplib (shared/events)</small>"]:::comp
+    r1 --> mw1 --> saga
+    saga --> m1
+    saga --> ev
+  end
+
+  subgraph bot["chatbot-service (Python)"]
+    api["API FastAPI<br/><small>/message · /history · /stats · /model</small>"]:::comp
+    jwt["auth.usuario_actual<br/><small>PyJWT HS256</small>"]:::comp
+    clf["Clasificador de intenciones<br/><small>TF-IDF + softmax (numpy)</small>"]:::comp
+    ner["Extractor de entidades<br/><small>producto · categoría · NX-####</small>"]:::comp
+    reglas["Motor de reglas<br/><small>árbol de decisión por intención</small>"]:::comp
+    gem["Motor Gemini (opcional)<br/><small>function calling</small>"]:::comp
+    cli["Cliente REST NEXO<br/><small>httpx + caché 60 s</small>"]:::comp
+    repo["Repositorio SQLAlchemy<br/><small>sesiones · mensajes · FAQ</small>"]:::comp
+    api --> jwt
+    api --> gem
+    api --> reglas
+    gem -. "si falla → degradación" .-> reglas
+    reglas --> clf & ner & cli & repo
+    gem --> cli
+  end
+
+  catx["catalog-service"]:::ext
+  payx["payment-service"]:::ext
+  mqx[("RabbitMQ")]:::ext
+  dbx[("PostgreSQL")]:::ext
+  saga -->|REST| catx & payx
+  ev --> mqx
+  m1 --> dbx
+  cli -->|REST| catx
+  cli -->|REST + JWT| ord
+  repo --> dbx

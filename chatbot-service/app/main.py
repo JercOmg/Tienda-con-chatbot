@@ -132,4 +132,4 @@ def stats(_: Usuario = Depends(_solo_admin)):
 
 @app.get("/api/chatbot/model")
 def modelo(_: Usuario = Depends(_solo_admin)):
-    return clasificador.evaluar()
+    return {**clasificador.evaluar(), "validacion_cruzada": clasificador.validacion_cruzada()}

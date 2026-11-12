@@ -1,0 +1,28 @@
+flowchart TB
+  classDef c fill:#12344a,stroke:#0b2233,color:#fff
+  classDef d fill:#4d8066,stroke:#33584a,color:#fff
+  subgraph H["Host Docker (docker compose · proyecto nexo-market)"]
+    direction TB
+    subgraph F["red: frontend"]
+      fe["frontend<br/>nginx:1.27 · :8080→80"]:::c
+      gw["api-gateway<br/>node:22-slim · :8000"]:::c
+    end
+    subgraph B["red: backend (servicios sin puertos publicados)"]
+      s1["auth-service"]:::c
+      s2["customer-service"]:::c
+      s3["catalog-service<br/>(escalable --scale)"]:::c
+      s4["order-service"]:::c
+      s5["payment-service"]:::c
+      s6["notification-service"]:::c
+      s7["chatbot-service<br/>python:3.12-slim"]:::c
+      pg[("postgres:17-alpine<br/>vol. pgdata")]:::d
+      mq[("rabbitmq:4.1<br/>vol. rabbitdata · :15672 local")]:::d
+      mp["mailpit · :8025 local"]:::d
+    end
+  end
+  fe --> gw
+  gw --> s1 & s2 & s3 & s4 & s7
+  s4 --> s3 & s5 & mq
+  mq --> s6 --> mp
+  s7 --> s3 & s4
+  s1 & s2 & s3 & s4 & s5 & s6 & s7 --> pg
