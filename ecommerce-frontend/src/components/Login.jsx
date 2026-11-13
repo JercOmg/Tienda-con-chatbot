@@ -132,7 +132,7 @@ export default function Login({ onLogin }) {
 
         <p className="demo-note">
           <span className="status-dot" />
-          Conectado al backend real en localhost:8000
+          Plataforma segura · asistente NEXI disponible
         </p>
       </section>
     </main>

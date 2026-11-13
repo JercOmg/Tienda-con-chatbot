@@ -8,6 +8,7 @@ Endpoints (detrás del API Gateway, siempre con JWT):
   GET  /health
 """
 import logging
+import threading
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -26,6 +27,15 @@ log = logging.getLogger("chatbot")
 
 motor_local = MotorLocal()
 motor_ia = None
+_metricas: dict = {}  # evaluación del modelo, calculada una vez en segundo plano
+
+
+def _calcular_metricas():
+    try:
+        _metricas.update({**clasificador.evaluar(), "validacion_cruzada": clasificador.validacion_cruzada()})
+        log.info("Métricas del modelo listas: accuracy CV %.3f", _metricas["validacion_cruzada"]["accuracy_media"])
+    except Exception as e:  # noqa: BLE001
+        log.error("No se pudieron calcular las métricas del modelo: %s", e)
 
 
 @asynccontextmanager
@@ -35,6 +45,8 @@ async def lifespan(app: FastAPI):
     clasificador.modelo()  # entrena el modelo al arrancar
     log.info("Modelo de intenciones entrenado en %.2f s", time.perf_counter() - inicio)
     motor_ia = motor_gemini.crear()
+    # La evaluación (80/20 + validación cruzada = 6 entrenamientos) no bloquea el arranque
+    threading.Thread(target=_calcular_metricas, daemon=True).start()
     log.info("Motor conversacional: %s", "Gemini + respaldo local" if motor_ia else "local (TF-IDF + reglas)")
     yield
 
@@ -132,4 +144,6 @@ def stats(_: Usuario = Depends(_solo_admin)):
 
 @app.get("/api/chatbot/model")
 def modelo(_: Usuario = Depends(_solo_admin)):
-    return {**clasificador.evaluar(), "validacion_cruzada": clasificador.validacion_cruzada()}
+    if not _metricas:
+        raise HTTPException(status_code=503, detail="Las métricas del modelo se están calculando; intenta en unos segundos.")
+    return _metricas

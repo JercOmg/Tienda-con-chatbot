@@ -5,7 +5,7 @@ const { test, describe, before } = require('node:test')
 const assert = require('node:assert/strict')
 
 const GW = process.env.GATEWAY_URL || 'http://localhost:8000'
-const MAILPIT = process.env.MAILPIT_URL || 'http://localhost:8025'
+const MAILPIT = process.env.MAILPIT_URL || `http://localhost:${process.env.MAILPIT_PORT || 8025}`
 
 async function api(path, { method = 'GET', body, token, headers = {} } = {}) {
   const res = await fetch(`${GW}${path}`, {
@@ -304,7 +304,12 @@ describe('Asistente virtual NEXI', () => {
 
   test('métricas del modelo solo para ADMIN', async () => {
     assert.equal((await api('/api/chatbot/model', { token: jd })).status, 403)
-    const m = await api('/api/chatbot/model', { token: admin })
+    let m
+    for (let i = 0; i < 30; i++) {
+      m = await api('/api/chatbot/model', { token: admin })
+      if (m.status !== 503) break // 503 = la evaluación inicial aún se está calculando
+      await sleep(1000)
+    }
     assert.equal(m.status, 200)
     assert.ok(m.data.accuracy > 0.6, `accuracy ${m.data.accuracy}`)
   })

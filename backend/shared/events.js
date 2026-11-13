@@ -6,6 +6,7 @@ const config = require('./config')
 
 const EXCHANGE = 'nexo.events'
 let channelPromise = null
+const suscripciones = [] // [queue, routingKey, handler] para reconectar
 
 async function getChannel() {
   if (!config.rabbitUrl) return null
@@ -15,6 +16,8 @@ async function getChannel() {
       conn.on('close', () => {
         console.warn('[events] Conexión con RabbitMQ cerrada; se reabrirá en el próximo uso')
         channelPromise = null
+        // Los consumidores mueren con la conexión: volver a suscribirlos
+        if (suscripciones.length) setTimeout(resuscribir, 3000).unref()
       })
       conn.on('error', () => {})
       const ch = await conn.createChannel()
@@ -46,11 +49,20 @@ async function publish(routingKey, payload) {
 }
 
 // Suscripción con reintentos de conexión y ack manual (al menos una vez).
-async function subscribe(queue, routingKey, handler, { retries = 30, delayMs = 3000 } = {}) {
+async function subscribe(queue, routingKey, handler, opts = {}) {
   if (!config.rabbitUrl) {
     console.warn(`[events] RABBITMQ_URL no definido: ${queue} no consumirá eventos`)
     return
   }
+  if (!suscripciones.some((s) => s[0] === queue)) suscripciones.push([queue, routingKey, handler])
+  return consumir(queue, routingKey, handler, opts)
+}
+
+function resuscribir() {
+  for (const [q, rk, h] of suscripciones) consumir(q, rk, h).catch(() => {})
+}
+
+async function consumir(queue, routingKey, handler, { retries = 30, delayMs = 3000 } = {}) {
   for (let i = 1; i <= retries; i++) {
     try {
       const ch = await getChannel()
